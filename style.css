@@ -122,7 +122,7 @@ main{position:relative;z-index:10}
 }
 .stat{text-align:center}
 .stat-num{
-  font-family:'Outfit',sans-serif;font-size:clamp(2.5rem,5vw,4rem);font-weight:900;
+  font-family:'Outfit',sans-serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:900;
   color:#fff;display:block;
   text-shadow:0 0 30px rgba(139,123,255,.3);
 }
@@ -214,8 +214,12 @@ main{position:relative;z-index:10}
 .impact-stat{background:var(--bg);padding:2.5rem 1.5rem;text-align:center;transition:all .4s}
 .impact-stat:hover{background:rgba(232,54,79,.03)}
 .impact-num{
-  font-family:'Outfit',sans-serif;font-size:clamp(2rem,4vw,3rem);font-weight:900;
+  font-family:'Outfit',sans-serif;font-size:clamp(1.7rem,3.2vw,2.6rem);font-weight:900;
   display:block;color:#fff;
+}
+.kpi-note{
+  font-family:'Outfit',sans-serif;font-size:.72rem;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--grey);text-align:center;margin:0 0 2.5rem;
 }
 .impact-label{
   font-family:'Outfit',sans-serif;font-size:.6rem;letter-spacing:.12em;
