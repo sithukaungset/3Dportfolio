@@ -208,8 +208,6 @@ main{position:relative;z-index:10}
 }
 
 /* PROJECTS */
-.projects-block{max-width:1100px;margin:0 auto 4.5rem;text-align:left}
-.projects-header{margin-bottom:2rem}
 .explore-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem}
 .explore-card{
   position:relative;display:flex;flex-direction:column;gap:.9rem;
@@ -254,7 +252,6 @@ main{position:relative;z-index:10}
 }
 .explore-card:hover .explore-go span{transform:translateX(5px)}
 @media(max-width:768px){
-  .projects-block{margin-bottom:3.5rem}
   .explore-grid{grid-template-columns:1fr}
   .explore-card{padding:2rem 1.6rem}
 }

@@ -463,7 +463,7 @@ if (cursorDot && cursorRing && tCtx) {
 
   addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
 
-  document.querySelectorAll('a, .work-card, .cred-row, .photo-frame, .chatbot-toggle, .chat-close, .chat-suggestions button, .chat-input-row button, .gallery-item').forEach(el => {
+  document.querySelectorAll('a, .explore-card, .cred-row, .photo-frame, .chatbot-toggle, .chat-close, .chat-suggestions button, .chat-input-row button, .gallery-item').forEach(el => {
     el.addEventListener('mouseenter', () => { cursorDot.classList.add('hover'); cursorRing.classList.add('hover'); });
     el.addEventListener('mouseleave', () => { cursorDot.classList.remove('hover'); cursorRing.classList.remove('hover'); });
   });
