@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ASI Progress So Far — Sithu KaungSet</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  </head>
+  <body class="asi-page">
+    <canvas id="bg"></canvas>
+
+    <nav id="navbar">
+      <a href="index.html" class="nav-brand">Sithu KaungSet</a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="#timeline">Timeline</a>
+        <a href="#frontier">Frontier</a>
+      </div>
+    </nav>
+
+    <aside class="year-rail" aria-hidden="true">
+      <div class="year-rail-track">
+        <div class="year-rail-fill" id="yearRailFill"></div>
+      </div>
+      <div class="year-rail-markers" id="yearRailMarkers">
+        <button type="button" class="year-marker" data-target="station-2017" data-year="2017" title="Pre-training">
+          <span class="year-marker-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 18h16M7 14h10M9 10h6M11 6h2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="4.5" r="1.4" fill="currentColor"/></svg>
+          </span>
+          2017
+        </button>
+        <button type="button" class="year-marker" data-target="station-2024" data-year="2024" title="Reasoning">
+          <span class="year-marker-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.6"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </span>
+          2024
+        </button>
+        <button type="button" class="year-marker" data-target="station-2025" data-year="2025" title="Multi-agent">
+          <span class="year-marker-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="6" r="2.2" stroke="currentColor" stroke-width="1.6"/><circle cx="6" cy="17" r="2.2" stroke="currentColor" stroke-width="1.6"/><circle cx="18" cy="17" r="2.2" stroke="currentColor" stroke-width="1.6"/><path d="M12 8.2v3.2M10.4 12.8 7.6 15.2M13.6 12.8l2.8 2.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </span>
+          2025
+        </button>
+        <button type="button" class="year-marker" data-target="station-2026" data-year="2026" title="Long horizon">
+          <span class="year-marker-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M3 17h18M4 14l4-5 3.5 3 4-6 4.5 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 6h3v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </span>
+          2026
+        </button>
+        <button type="button" class="year-marker" data-target="frontier" data-year="Next" title="Self-improvement">
+          <span class="year-marker-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M7 8a5 5 0 0 1 9.5-1.5M17 16a5 5 0 0 1-9.5 1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M16 4.5 17.5 7 15 7.8M8 19.5 6.5 17 9 16.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          Next
+        </button>
+      </div>
+    </aside>
+
+    <div class="flight-hud" id="flightHud" aria-hidden="true">
+      <span class="hud-label">Mission year</span>
+      <span class="hud-year" id="hudYear">2017</span>
+      <span class="hud-throttle" id="hudThrottle">Launch</span>
+    </div>
+
+    <main>
+      <section id="intro" class="asi-intro">
+        <div class="asi-intro-inner reveal">
+          <p class="asi-kicker">Road to ASI</p>
+          <h1>Progress<br><em>So Far</em></h1>
+          <p class="asi-lede">
+            LLMs were supposed to hit a wall. They didn’t — because progress opened more throttles than pre-training alone.
+            Scroll to fly the timeline from 2017 to the frontier.
+          </p>
+          <div class="intro-years reveal">
+            <span>2017</span>
+            <span class="intro-years-line"></span>
+            <span>Now</span>
+            <span class="intro-years-line"></span>
+            <span>ASI</span>
+          </div>
+        </div>
+        <div class="hero-scroll"><div class="scroll-line"></div><span>Travel</span></div>
+      </section>
+
+      <section id="timeline" class="journey" aria-label="ASI progress timeline">
+        <article id="station-2017" class="station" data-station="pretraining" data-year="2017" data-label="Pre-training">
+          <div class="station-inner reveal">
+            <div class="throttle-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none">
+                <path d="M12 48h40M18 38h28M24 28h16M28 18h8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                <circle cx="32" cy="12" r="4" fill="currentColor"/>
+                <path d="M20 48v-4M32 48v-8M44 48v-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+              </svg>
+            </div>
+            <time class="station-year" datetime="2017">2017 — 2023</time>
+            <span class="station-index">Throttle 01</span>
+            <span class="station-status">Proven</span>
+            <h2>Pre-training</h2>
+            <p>Make the base model larger. Train on more data. A general “blob of compute” that unlocks math, code, and unexpected skills — until data and cost start to bite.</p>
+          </div>
+        </article>
+
+        <article id="station-2024" class="station" data-station="reasoning" data-year="2024" data-label="Reasoning">
+          <div class="station-inner reveal">
+            <div class="throttle-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none">
+                <circle cx="32" cy="32" r="10" stroke="currentColor" stroke-width="2.4"/>
+                <path d="M32 8v8M32 48v8M8 32h8M48 32h8M14.1 14.1l5.7 5.7M44.2 44.2l5.7 5.7M49.9 14.1l-5.7 5.7M19.8 44.2l-5.7 5.7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                <circle cx="32" cy="32" r="3" fill="currentColor"/>
+              </svg>
+            </div>
+            <time class="station-year" datetime="2024">2024</time>
+            <span class="station-index">Throttle 02</span>
+            <span class="station-status">Active now</span>
+            <h2>Reasoning</h2>
+            <p>Spend more time at test time. Lay out steps, check work, rethink mistakes — System 2 thinking as a second scaling axis after the model is trained.</p>
+          </div>
+        </article>
+
+        <article id="station-2025" class="station" data-station="multiagent" data-year="2025" data-label="Multi-agent">
+          <div class="station-inner reveal">
+            <div class="throttle-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none">
+                <circle cx="32" cy="16" r="6" stroke="currentColor" stroke-width="2.4"/>
+                <circle cx="14" cy="46" r="6" stroke="currentColor" stroke-width="2.4"/>
+                <circle cx="50" cy="46" r="6" stroke="currentColor" stroke-width="2.4"/>
+                <path d="M32 22v10M27 36 18 41M37 36l9 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                <circle cx="32" cy="34" r="3" fill="currentColor"/>
+              </svg>
+            </div>
+            <time class="station-year" datetime="2025">2024 — 2025</time>
+            <span class="station-index">Throttle 03</span>
+            <span class="station-status">Rising fast</span>
+            <h2>Multi-agent</h2>
+            <p>Split the mission. Coordinator agents assign parallel explorers, then assemble and review. Teams of models beat lone agents on hard research tasks.</p>
+          </div>
+        </article>
+
+        <article id="station-2026" class="station" data-station="longhorizon" data-year="2026" data-label="Long horizon">
+          <div class="station-inner reveal">
+            <div class="throttle-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none">
+                <path d="M8 44h48" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".5"/>
+                <path d="M10 38 22 24l10 8 12-16 12 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M46 14h8v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M54 14 46 22" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <time class="station-year" datetime="2026">2025 — 2026</time>
+            <span class="station-index">Throttle 04</span>
+            <span class="station-status">Extending</span>
+            <h2>Long horizon</h2>
+            <p>Keep notes. Run tests. Compact context. Task horizons that once lasted seconds are stretching toward hours — reliability becomes the real fuel.</p>
+          </div>
+        </article>
+      </section>
+
+      <section id="frontier" class="asi-destination" data-year="Next" data-label="Self-improvement">
+        <div class="asi-inner reveal">
+          <div class="throttle-icon throttle-icon--center" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none">
+              <path d="M18 22a14 14 0 0 1 26-3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M46 42a14 14 0 0 1-26 3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M42 14l5 6-7 2.5M22 50l-5-6 7-2.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="32" cy="32" r="4" fill="currentColor"/>
+            </svg>
+          </div>
+          <time class="station-year destination-year" datetime="2027">2026 — Ahead</time>
+          <span class="asi-label">The wall ahead</span>
+          <h2>Recursive<br>self-improvement</h2>
+          <p>
+            AI helping build the next AI. Labs already report models contributing to research work.
+            Fully autonomous recursive improvement is the frontier still open on the road to ASI.
+          </p>
+          <a href="index.html" class="asi-continue">Return to portfolio</a>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/asi-progress.js"></script>
+  </body>
+</html>

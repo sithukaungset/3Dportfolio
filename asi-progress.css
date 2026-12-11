@@ -1,0 +1,292 @@
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#05050a;--white:#ffffff;--grey:#b8bcc6;
+  --accent:#8b7bff;--accent2:#00e5ff;--red:#e8364f;
+  font-family:'Inter',sans-serif;color:var(--white);scroll-behavior:smooth;
+}
+body.asi-page{
+  background:var(--bg);overflow-x:hidden;min-height:100%;
+}
+a{color:inherit;text-decoration:none}
+em{
+  font-family:'Outfit',sans-serif;font-style:normal;font-weight:800;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+
+body.asi-page::after{
+  content:'';position:fixed;inset:0;z-index:9;pointer-events:none;
+  background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,.02) 3px,rgba(0,0,0,.02) 6px);
+}
+
+canvas#bg{position:fixed;inset:0;z-index:0}
+
+#navbar{
+  position:fixed;top:0;left:0;right:0;z-index:999;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.5rem 4rem;transition:all .4s ease;border-bottom:1px solid transparent;
+}
+#navbar.scrolled{
+  background:rgba(5,5,10,.92);backdrop-filter:blur(20px);
+  padding:1rem 4rem;border-bottom-color:rgba(0,229,255,.15);
+}
+.nav-brand{
+  font-family:'Outfit',sans-serif;font-size:.85rem;font-weight:800;
+  letter-spacing:.25em;text-transform:uppercase;
+}
+.nav-links{display:flex;gap:2.5rem}
+.nav-links a{
+  font-family:'Outfit',sans-serif;font-size:.7rem;font-weight:600;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--grey);transition:color .3s;
+}
+.nav-links a:hover{color:var(--white)}
+
+main{position:relative;z-index:10}
+
+/* YEAR RAIL */
+.year-rail{
+  position:fixed;top:50%;right:2.2rem;transform:translateY(-50%);
+  z-index:40;display:flex;align-items:stretch;gap:1rem;height:min(58vh,420px);
+  opacity:0;pointer-events:none;transition:opacity .45s ease;
+}
+.year-rail.visible{opacity:1;pointer-events:auto}
+.year-rail-track{
+  width:2px;border-radius:999px;background:rgba(255,255,255,.12);position:relative;overflow:hidden;
+}
+.year-rail-fill{
+  position:absolute;left:0;top:0;width:100%;height:0%;
+  background:linear-gradient(180deg,var(--accent2),var(--accent),var(--red));
+  box-shadow:0 0 12px rgba(0,229,255,.45);
+  transition:height .25s linear;
+}
+.year-rail-markers{
+  display:flex;flex-direction:column;justify-content:space-between;padding:.15rem 0;
+}
+.year-marker{
+  appearance:none;border:0;background:transparent;color:rgba(255,255,255,.35);
+  font-family:'Rajdhani',sans-serif;font-size:.85rem;font-weight:600;letter-spacing:.18em;
+  text-align:left;cursor:pointer;transition:color .3s,transform .3s,text-shadow .3s;
+  display:flex;align-items:center;gap:.45rem;
+}
+.year-marker-icon{
+  width:1rem;height:1rem;display:inline-flex;opacity:.7;flex:0 0 auto;
+}
+.year-marker-icon svg{width:100%;height:100%;display:block}
+.year-marker:hover,.year-marker.active{
+  color:var(--accent2);
+  text-shadow:0 0 14px rgba(0,229,255,.45);
+  transform:translateX(-2px);
+}
+.year-marker:hover .year-marker-icon,
+.year-marker.active .year-marker-icon{opacity:1}
+
+/* FLIGHT HUD */
+.flight-hud{
+  position:fixed;left:2rem;bottom:2rem;z-index:40;
+  display:flex;flex-direction:column;gap:.2rem;
+  opacity:0;transform:translateY(12px);pointer-events:none;
+  transition:opacity .4s ease,transform .4s ease;
+}
+.flight-hud.visible{opacity:1;transform:none}
+.hud-label{
+  font-family:'Outfit',sans-serif;font-size:.5rem;letter-spacing:.28em;text-transform:uppercase;color:var(--grey);
+}
+.hud-year{
+  font-family:'Rajdhani',sans-serif;font-size:2.4rem;font-weight:600;letter-spacing:.12em;line-height:1;
+  color:var(--white);text-shadow:0 0 24px rgba(0,229,255,.25);
+}
+.hud-throttle{
+  font-family:'Outfit',sans-serif;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent2);
+}
+
+.asi-intro{
+  min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;padding:0 4rem;position:relative;
+}
+.asi-kicker{
+  font-family:'Rajdhani',sans-serif;font-size:1rem;font-weight:600;letter-spacing:.4em;
+  text-transform:uppercase;color:var(--accent2);margin-bottom:2rem;opacity:.85;
+}
+.asi-intro h1{
+  font-family:'Rajdhani',sans-serif;font-weight:300;
+  font-size:clamp(3.4rem,11vw,9rem);line-height:.92;letter-spacing:.22em;text-transform:uppercase;
+}
+.asi-intro h1 em{font-family:'Rajdhani',sans-serif;font-size:inherit;font-weight:300;letter-spacing:.22em;display:block}
+.asi-lede{
+  margin:2.2rem auto 0;max-width:36rem;color:var(--grey);line-height:1.7;font-size:1.05rem;
+  text-shadow:0 1px 12px rgba(0,0,0,.9);
+}
+.intro-years{
+  margin-top:2.4rem;display:flex;align-items:center;justify-content:center;gap:.85rem;
+  font-family:'Rajdhani',sans-serif;font-size:.9rem;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.55);
+}
+.intro-years-line{
+  width:2.5rem;height:1px;background:linear-gradient(90deg,transparent,var(--accent2),transparent);
+  animation:linePulse 2.4s ease-in-out infinite;
+}
+@keyframes linePulse{0%,100%{opacity:.25;transform:scaleX(.85)}50%{opacity:1;transform:scaleX(1)}}
+
+.hero-scroll{
+  position:absolute;bottom:3rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:.8rem;
+}
+.scroll-line{
+  width:1px;height:60px;background:linear-gradient(to bottom,var(--red),transparent);
+  animation:scrollPulse 2s ease-in-out infinite;
+}
+.hero-scroll span{
+  font-family:'Outfit',sans-serif;font-size:.5rem;letter-spacing:.3em;text-transform:uppercase;color:var(--grey);
+}
+@keyframes scrollPulse{0%,100%{opacity:.3;transform:scaleY(1)}50%{opacity:1;transform:scaleY(1.15)}}
+
+.journey{position:relative}
+.station{
+  min-height:100vh;display:flex;align-items:center;padding:6rem 4rem;position:relative;
+}
+.station-inner{
+  position:relative;max-width:34rem;margin-left:clamp(0rem,8vw,6rem);padding:2rem 0;
+}
+.station-inner::before{
+  content:'';position:absolute;inset:8% -10% 8% -14%;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse at left,rgba(5,5,10,.86) 0%,rgba(5,5,10,.4) 55%,transparent 100%);
+}
+.throttle-icon{
+  width:3.4rem;height:3.4rem;margin-bottom:1.15rem;color:var(--accent2);
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(0,229,255,.28);
+  background:rgba(0,229,255,.05);
+  box-shadow:0 0 0 rgba(0,229,255,0);
+  transition:border-color .35s,background .35s,box-shadow .35s,transform .35s;
+}
+.throttle-icon svg{width:1.85rem;height:1.85rem;display:block}
+.throttle-icon--center{margin-left:auto;margin-right:auto}
+.station.is-active .throttle-icon,
+.asi-destination.is-active .throttle-icon{
+  border-color:rgba(0,229,255,.7);
+  background:rgba(0,229,255,.12);
+  box-shadow:0 0 24px rgba(0,229,255,.22);
+  transform:translateY(-2px);
+  animation:iconPulse 2s ease-in-out infinite;
+}
+@keyframes iconPulse{
+  0%,100%{box-shadow:0 0 18px rgba(0,229,255,.18)}
+  50%{box-shadow:0 0 28px rgba(0,229,255,.35)}
+}
+.station:nth-child(even) .throttle-icon{margin-left:auto}
+.station-year{
+  display:block;font-family:'Rajdhani',sans-serif;font-size:clamp(3rem,8vw,5.5rem);font-weight:600;
+  letter-spacing:.08em;line-height:.9;margin-bottom:1rem;
+  background:linear-gradient(135deg,rgba(255,255,255,.95),rgba(0,229,255,.75));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  text-shadow:none;
+  opacity:.2;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease,filter .7s ease;
+}
+.station.is-active .station-year,
+.asi-destination.is-active .station-year{
+  opacity:1;transform:none;filter:drop-shadow(0 0 18px rgba(0,229,255,.25));
+}
+.station-index{
+  display:block;font-family:'Rajdhani',sans-serif;font-size:.85rem;font-weight:600;
+  letter-spacing:.35em;color:var(--accent2);margin-bottom:.7rem;opacity:.85;
+}
+.station-status{
+  display:inline-block;font-family:'Outfit',sans-serif;font-size:.55rem;font-weight:700;
+  letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.7);
+  border-bottom:1px solid rgba(0,229,255,.35);padding-bottom:.25rem;margin-bottom:1.2rem;
+  position:relative;
+}
+.station.is-active .station-status::after{
+  content:'';position:absolute;left:0;bottom:-1px;width:100%;height:1px;
+  background:var(--accent2);transform-origin:left;animation:statusSweep 1.2s ease forwards;
+}
+@keyframes statusSweep{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.station h2{
+  font-family:'Rajdhani',sans-serif;font-weight:500;font-size:clamp(2.4rem,6vw,4.4rem);
+  letter-spacing:.1em;text-transform:uppercase;line-height:1;margin-bottom:1.2rem;
+}
+.station p{
+  font-size:1.05rem;line-height:1.7;color:var(--grey);max-width:28rem;
+  text-shadow:0 1px 10px rgba(0,0,0,.85);
+}
+.station:nth-child(even) .station-inner{
+  margin-left:auto;margin-right:clamp(0rem,8vw,6rem);text-align:right;
+}
+.station:nth-child(even) .station-inner::before{
+  inset:8% -14% 8% -10%;
+  background:radial-gradient(ellipse at right,rgba(5,5,10,.86) 0%,rgba(5,5,10,.4) 55%,transparent 100%);
+}
+.station:nth-child(even) p{margin-left:auto}
+.station.is-active .station-inner{
+  animation:stationPulse 1.8s ease-in-out;
+}
+@keyframes stationPulse{
+  0%{filter:brightness(1)}
+  40%{filter:brightness(1.18)}
+  100%{filter:brightness(1)}
+}
+
+.asi-destination{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:8rem 4rem;position:relative;
+}
+.asi-inner{max-width:42rem;position:relative}
+.asi-inner::before{
+  content:'';position:absolute;inset:-22% -28%;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse at center,rgba(5,5,10,.9) 0%,rgba(5,5,10,.45) 55%,transparent 100%);
+}
+.destination-year{margin-bottom:1.2rem}
+.asi-label{
+  display:block;font-family:'Outfit',sans-serif;font-size:.7rem;font-weight:700;
+  letter-spacing:.35em;text-transform:uppercase;color:var(--red);margin-bottom:1.5rem;
+}
+.asi-destination h2{
+  font-family:'Rajdhani',sans-serif;font-weight:300;font-size:clamp(2.8rem,8vw,6rem);
+  letter-spacing:.18em;text-transform:uppercase;line-height:.95;margin-bottom:2rem;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.asi-destination.is-active h2{animation:frontierGlow 2.4s ease-in-out infinite}
+@keyframes frontierGlow{
+  0%,100%{filter:drop-shadow(0 0 0 rgba(0,229,255,0))}
+  50%{filter:drop-shadow(0 0 22px rgba(0,229,255,.35))}
+}
+.asi-destination p{
+  font-size:1.1rem;line-height:1.75;color:var(--grey);margin:0 auto 2.5rem;max-width:34rem;
+  text-shadow:0 1px 12px rgba(0,0,0,.9);
+}
+.asi-continue{
+  display:inline-block;font-family:'Outfit',sans-serif;font-size:.65rem;font-weight:600;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--grey);
+  border-bottom:1px solid rgba(255,255,255,.2);padding-bottom:.35rem;transition:color .3s,border-color .3s;
+}
+.asi-continue:hover{color:var(--white);border-color:var(--accent2)}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.reveal.visible{opacity:1;transform:none}
+
+@media(max-width:900px){
+  .year-rail{right:1rem;height:min(48vh,340px)}
+  .year-marker{font-size:.72rem;letter-spacing:.12em}
+  .flight-hud{left:1rem;bottom:1rem}
+  .hud-year{font-size:1.8rem}
+}
+@media(max-width:768px){
+  #navbar{padding:1rem 1.5rem}
+  .nav-links{gap:.9rem}
+  .nav-links a{font-size:.55rem;letter-spacing:.1em}
+  .asi-intro,.asi-destination{padding-left:1.5rem;padding-right:1.5rem}
+  .station{padding:5rem 1.5rem;min-height:85vh}
+  .station-inner,.station:nth-child(even) .station-inner{margin:0;text-align:left}
+  .station:nth-child(even) p{margin-left:0}
+  .year-rail{display:none}
+  .intro-years{gap:.55rem;font-size:.75rem;letter-spacing:.16em;flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){
+  .station.is-active .station-inner,
+  .asi-destination.is-active h2,
+  .station.is-active .throttle-icon,
+  .asi-destination.is-active .throttle-icon,
+  .intro-years-line,
+  .scroll-line{animation:none}
+  .reveal{transition:none}
+}
