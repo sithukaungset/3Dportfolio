@@ -26,7 +26,7 @@ jobs:
       - run: npm run build
       - name: Copy static assets to dist
         run: |
-          cp -n *.jpg *.jpeg *.JPG *.PNG *.png *.gif dist/ 2>/dev/null || true
+          cp -n *.jpg *.jpeg *.JPG *.PNG *.png *.gif *.mp4 dist/ 2>/dev/null || true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
