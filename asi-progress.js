@@ -252,6 +252,7 @@ const flightWaypoints = [
   { pos: new THREE.Vector3(10, 3, 62), look: new THREE.Vector3(18, 5, 50) },
   { pos: new THREE.Vector3(-12, 4, 72), look: new THREE.Vector3(-20, 8, 60) },
   { pos: new THREE.Vector3(8, -1, 55), look: new THREE.Vector3(14, 0, 43) },
+  { pos: new THREE.Vector3(-6, -2, 44), look: new THREE.Vector3(-14, -1, 32) },
   { pos: new THREE.Vector3(2, 0, 22), look: new THREE.Vector3(12, -3, 8) },
 ]
 

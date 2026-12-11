@@ -50,6 +50,12 @@
           </span>
           2026
         </button>
+        <button type="button" class="year-marker" data-target="station-harness" data-year="Now" title="Harness engineering">
+          <span class="year-marker-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="8.5" y="8.5" width="7" height="7" stroke="currentColor" stroke-width="1.6"/><path d="M12 3v5.5M12 15.5V21M3 12h5.5M15.5 12H21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="3" r="1.2" fill="currentColor"/><circle cx="12" cy="21" r="1.2" fill="currentColor"/><circle cx="3" cy="12" r="1.2" fill="currentColor"/><circle cx="21" cy="12" r="1.2" fill="currentColor"/></svg>
+          </span>
+          Now
+        </button>
         <button type="button" class="year-marker" data-target="frontier" data-year="Next" title="Self-improvement">
           <span class="year-marker-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none"><path d="M7 8a5 5 0 0 1 9.5-1.5M17 16a5 5 0 0 1-9.5 1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M16 4.5 17.5 7 15 7.8M8 19.5 6.5 17 9 16.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -154,6 +160,34 @@
             <span class="station-status">Extending</span>
             <h2>Long horizon</h2>
             <p>Keep notes. Run tests. Compact context. Task horizons that once lasted seconds are stretching toward hours — reliability becomes the real fuel.</p>
+          </div>
+        </article>
+
+        <article id="station-harness" class="station station--harness" data-station="harness" data-year="Now" data-label="Harness engineering">
+          <div class="station-inner reveal">
+            <div class="throttle-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none">
+                <rect x="22" y="22" width="20" height="20" stroke="currentColor" stroke-width="2.4"/>
+                <circle cx="32" cy="32" r="3.5" fill="currentColor"/>
+                <path d="M32 8v14M32 42v14M8 32h14M42 32h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                <circle cx="32" cy="8" r="3" stroke="currentColor" stroke-width="2"/>
+                <circle cx="32" cy="56" r="3" stroke="currentColor" stroke-width="2"/>
+                <circle cx="8" cy="32" r="3" stroke="currentColor" stroke-width="2"/>
+                <circle cx="56" cy="32" r="3" stroke="currentColor" stroke-width="2"/>
+              </svg>
+            </div>
+            <time class="station-year" datetime="2026">2026 — Now</time>
+            <span class="station-index">Throttle 05</span>
+            <span class="station-status">The multiplier</span>
+            <h2>Harness engineering</h2>
+            <p>The model is the engine. The harness is everything around it: the tools it can call, the context it sees, the memory it keeps, the tests that check its work, and the guardrails that keep it safe.</p>
+            <ul class="harness-list">
+              <li><strong>Tools &amp; environment</strong> — terminals, browsers, APIs, and sandboxes that let a model act, not just answer.</li>
+              <li><strong>Context &amp; memory</strong> — retrieval, notes, and compaction so the right information is in view at every step.</li>
+              <li><strong>Verification loops</strong> — tests, evals, and reviewers that catch errors before later steps build on them.</li>
+              <li><strong>Orchestration &amp; guardrails</strong> — planning, sub-agents, permissions, and human checkpoints.</li>
+            </ul>
+            <p class="harness-why">Why it matters: the same model can fail or succeed at a task depending on its harness. Long-horizon work and multi-agent teams only become reliable when the harness is engineered well — it is how raw capability turns into real-world work.</p>
           </div>
         </article>
       </section>
