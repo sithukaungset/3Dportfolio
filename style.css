@@ -621,8 +621,8 @@ main{position:relative;z-index:10}
   .nav-links a{font-size:.5rem;letter-spacing:.08em}
   .hero{padding:0 1.5rem}
   .section-block,.statement-block,.footer{padding-left:1.5rem;padding-right:1.5rem}
-  .section-block,.statement-block,.footer,.about-content,.about-text,.stats,.work-grid,.cred-list{position:relative;z-index:20}
-  .about-text p,.work-card p,.cred-info p,.cred-info h4,.statement{text-shadow:0 1px 10px rgba(0,0,0,.9)}
+  .section-block,.statement-block,.footer,.about-content,.about-text,.stats,.explore-grid,.cred-list{position:relative;z-index:20}
+  .about-text p,.explore-card p,.cred-info p,.cred-info h4,.statement{text-shadow:0 1px 10px rgba(0,0,0,.9)}
   .about-content{grid-template-columns:1fr;gap:2rem}
   .photo-frame{width:200px;height:250px;margin:0 auto}
   .stats{grid-template-columns:1fr 1fr}
