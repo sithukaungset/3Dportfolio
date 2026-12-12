@@ -95,7 +95,7 @@ npm run build
 **Sithu KaungSet**
 - Engineer @ Microsoft (Seoul, South Korea)
 - [GitHub](https://github.com/sithukaungset)
-- [LinkedIn](https://linkedin.com/in/sithukaungset)
+- [LinkedIn](https://www.linkedin.com/in/sithu-kaungset-22171017a/)
 
 ---
 
