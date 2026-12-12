@@ -3,8 +3,17 @@ import * as THREE from 'three';
 
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(75, innerWidth / innerHeight, 0.1, 1000);
-const renderer = new THREE.WebGLRenderer({ canvas: document.querySelector('#bg'), antialias: true, alpha: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+// Edge tends to struggle more with high DPR + MSAA than Chrome
+const isEdge = /\bEdg\//.test(navigator.userAgent);
+const preferLiteGpu = isEdge || matchMedia('(max-width: 900px)').matches;
+const renderer = new THREE.WebGLRenderer({
+  canvas: document.querySelector('#bg'),
+  antialias: !preferLiteGpu,
+  alpha: true,
+  powerPreference: 'high-performance',
+});
+const pixelRatioCap = preferLiteGpu ? 1.25 : 1.5;
+renderer.setPixelRatio(Math.min(devicePixelRatio, pixelRatioCap));
 renderer.setSize(innerWidth, innerHeight);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.5;
@@ -75,7 +84,7 @@ const heroPlanetTex = makeTexture(1024, 512, (c, w, h) => {
   }
 });
 const heroPlanet = new THREE.Mesh(
-  new THREE.SphereGeometry(6, 64, 64),
+  new THREE.SphereGeometry(6, 48, 48),
   new THREE.MeshStandardMaterial({ map: heroPlanetTex, metalness: 0.2, roughness: 0.5 })
 );
 heroPlanet.position.set(12, -4, 8);
@@ -83,7 +92,7 @@ scene.add(heroPlanet);
 
 // Hero planet atmosphere
 const heroAtmo = new THREE.Mesh(
-  new THREE.SphereGeometry(6.3, 64, 64),
+  new THREE.SphereGeometry(6.3, 40, 40),
   new THREE.MeshBasicMaterial({ color: 0x6644cc, transparent: true, opacity: 0.06, side: THREE.BackSide })
 );
 heroAtmo.position.copy(heroPlanet.position);
@@ -139,7 +148,7 @@ for (let i = 0; i < 5; i++) {
 }
 
 // MOON
-const moon = new THREE.Mesh(new THREE.SphereGeometry(4, 64, 64),
+const moon = new THREE.Mesh(new THREE.SphereGeometry(4, 40, 40),
   new THREE.MeshStandardMaterial({ map: new THREE.TextureLoader().load('moon.jpg'), normalMap: new THREE.TextureLoader().load('normal.jpg'), metalness: 0.05, roughness: 0.85 }));
 moon.position.set(-14, -3, 35);
 scene.add(moon);
@@ -154,10 +163,10 @@ const earthTex = makeTexture(1024, 512, (c, w, h) => {
   for(let i=0;i<2000;i++){c.beginPath();c.arc(Math.random()*w,Math.random()*h,Math.random()*5,0,Math.PI*2);
     c.fillStyle=`rgba(255,255,255,${Math.random()*0.06})`;c.fill();}
 });
-const earth = new THREE.Mesh(new THREE.SphereGeometry(3.5, 64, 64), new THREE.MeshStandardMaterial({ map: earthTex, metalness: 0.1, roughness: 0.65 }));
+const earth = new THREE.Mesh(new THREE.SphereGeometry(3.5, 40, 40), new THREE.MeshStandardMaterial({ map: earthTex, metalness: 0.1, roughness: 0.65 }));
 earth.position.set(-10, 6, 20);
 scene.add(earth);
-const atmo = new THREE.Mesh(new THREE.SphereGeometry(3.7, 64, 64), new THREE.MeshBasicMaterial({ color: 0x4488ff, transparent: true, opacity: 0.06, side: THREE.BackSide }));
+const atmo = new THREE.Mesh(new THREE.SphereGeometry(3.7, 40, 40), new THREE.MeshBasicMaterial({ color: 0x4488ff, transparent: true, opacity: 0.06, side: THREE.BackSide }));
 atmo.position.copy(earth.position); scene.add(atmo);
 
 // MARS
@@ -170,7 +179,7 @@ const marsTex = makeTexture(1024, 512, (c, w, h) => {
     const cg=c.createRadialGradient(cx,cy,cr*0.3,cx,cy,cr);cg.addColorStop(0,'rgba(40,15,8,0.4)');cg.addColorStop(1,'rgba(40,15,8,0)');
     c.fillStyle=cg;c.fillRect(cx-cr,cy-cr,cr*2,cr*2);}
 });
-const mars = new THREE.Mesh(new THREE.SphereGeometry(3, 64, 64), new THREE.MeshStandardMaterial({ map: marsTex, metalness: 0.05, roughness: 0.9 }));
+const mars = new THREE.Mesh(new THREE.SphereGeometry(3, 40, 40), new THREE.MeshStandardMaterial({ map: marsTex, metalness: 0.05, roughness: 0.9 }));
 mars.position.set(18, 5, 50); scene.add(mars);
 
 // GAS GIANT
@@ -182,7 +191,7 @@ const gasTex = makeTexture(1024, 512, (c, w, h) => {
     const sg=c.createRadialGradient(cx,cy,0,cx,cy,8+Math.random()*20);sg.addColorStop(0,'rgba(100,80,180,0.35)');sg.addColorStop(1,'rgba(20,10,40,0)');
     c.fillStyle=sg;c.fillRect(cx-30,cy-30,60,60);}
 });
-const gasGiant = new THREE.Mesh(new THREE.SphereGeometry(5.5, 64, 64), new THREE.MeshStandardMaterial({ map: gasTex, metalness: 0.15, roughness: 0.55 }));
+const gasGiant = new THREE.Mesh(new THREE.SphereGeometry(5.5, 40, 40), new THREE.MeshStandardMaterial({ map: gasTex, metalness: 0.15, roughness: 0.55 }));
 gasGiant.position.set(-20, 8, 60); scene.add(gasGiant);
 const ringTex = makeTexture(512, 64, (c, w, h) => {
   for(let x=0;x<w;x++){const b=40+Math.sin(x*0.1)*20+Math.random()*15;
@@ -203,12 +212,12 @@ const iceTex = makeTexture(1024, 512, (c, w, h) => {
   for(let i=0;i<1500;i++){c.beginPath();c.arc(Math.random()*w,Math.random()*h,Math.random()*3,0,Math.PI*2);
     c.fillStyle=`rgba(230,245,255,${Math.random()*0.12})`;c.fill();}
 });
-const icePlanet = new THREE.Mesh(new THREE.SphereGeometry(2.5, 64, 64), new THREE.MeshStandardMaterial({ map: iceTex, metalness: 0.25, roughness: 0.45 }));
+const icePlanet = new THREE.Mesh(new THREE.SphereGeometry(2.5, 40, 40), new THREE.MeshStandardMaterial({ map: iceTex, metalness: 0.25, roughness: 0.45 }));
 icePlanet.position.set(12, -8, 45); scene.add(icePlanet);
 
 // BLACK HOLE
 const bhGroup = new THREE.Group(); bhGroup.position.set(16, 2, 42);
-bhGroup.add(new THREE.Mesh(new THREE.SphereGeometry(4, 64, 64), new THREE.MeshBasicMaterial({ color: 0x000000 })));
+bhGroup.add(new THREE.Mesh(new THREE.SphereGeometry(4, 40, 40), new THREE.MeshBasicMaterial({ color: 0x000000 })));
 const accTex = makeTexture(512, 64, (c, w, h) => {
   for(let x=0;x<w;x++){const t2=x/w;const r=Math.floor(255*(0.8-t2*0.5));const g2=Math.floor(180*(0.6-t2*0.3)+Math.random()*20);const b=Math.floor(50*(1-t2)+Math.random()*20);
     c.fillStyle=`rgb(${r},${g2},${b})`;c.fillRect(x,0,1,h);}
@@ -222,24 +231,38 @@ photonRing.rotation.x = Math.PI / 2.1; bhGroup.add(photonRing);
 bhGroup.add(new THREE.Mesh(new THREE.SphereGeometry(7, 32, 32), new THREE.MeshBasicMaterial({ color: 0xff6600, transparent: true, opacity: 0.05 })));
 scene.add(bhGroup);
 
-// STARS
-const stars = [];
-for (let i = 0; i < 400; i++) {
-  const s = new THREE.Mesh(new THREE.SphereGeometry(0.08 + Math.random() * 0.06, 6, 6), new THREE.MeshBasicMaterial({ color: 0xffffff }));
-  s.position.set(...Array(3).fill().map(() => THREE.MathUtils.randFloatSpread(200)));
-  scene.add(s); stars.push(s);
+// STARS — one Points draw call instead of 400 meshes
+const starCount = 400;
+const starPositions = new Float32Array(starCount * 3);
+for (let i = 0; i < starCount; i++) {
+  starPositions[i * 3] = THREE.MathUtils.randFloatSpread(200);
+  starPositions[i * 3 + 1] = THREE.MathUtils.randFloatSpread(200);
+  starPositions[i * 3 + 2] = THREE.MathUtils.randFloatSpread(200);
 }
+const starGeo = new THREE.BufferGeometry();
+starGeo.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
+const starMat = new THREE.PointsMaterial({
+  color: 0xffffff,
+  size: 0.35,
+  sizeAttenuation: true,
+  transparent: true,
+  opacity: 0.9,
+  depthWrite: false,
+});
+const starField = new THREE.Points(starGeo, starMat);
+scene.add(starField);
 
 // Scroll camera
 let mouseX = 0, mouseY = 0;
 let targetRotX = 0, targetRotY = 0;
 let targetPosX = 0, targetPosY = 0;
+let pageVisible = true;
 
 addEventListener('mousemove', (e) => {
-  // Normalize mouse to -1 to 1
   mouseX = (e.clientX / innerWidth) * 2 - 1;
   mouseY = (e.clientY / innerHeight) * 2 - 1;
 });
+document.addEventListener('visibilitychange', () => { pageVisible = !document.hidden; });
 
 function moveCamera() {
   const t = document.body.getBoundingClientRect().top;
@@ -247,25 +270,25 @@ function moveCamera() {
   camera.position.x = t * -0.0002 - 3;
   camera.rotation.y = t * -0.00015;
 }
-document.body.onscroll = moveCamera;
+addEventListener('scroll', moveCamera, { passive: true });
+moveCamera();
 
 // Animate
 const clock = new THREE.Clock();
 (function animate() {
   requestAnimationFrame(animate);
+  if (!pageVisible) return;
   const t = clock.getElapsedTime();
 
-  // === CURSOR PARALLAX — smooth follow ===
-  targetRotY += (mouseX * 0.3 - targetRotY) * 0.04;
-  targetRotX += (-mouseY * 0.15 - targetRotX) * 0.04;
-  targetPosX += (mouseX * 3 - targetPosX) * 0.03;
-  targetPosY += (-mouseY * 2 - targetPosY) * 0.03;
+  // Snappier parallax follow
+  targetRotY += (mouseX * 0.28 - targetRotY) * 0.1;
+  targetRotX += (-mouseY * 0.14 - targetRotX) * 0.1;
+  targetPosX += (mouseX * 2.6 - targetPosX) * 0.08;
+  targetPosY += (-mouseY * 1.8 - targetPosY) * 0.08;
 
-  // Tilt entire scene based on cursor
   scene.rotation.y = targetRotY;
   scene.rotation.x = targetRotX;
 
-  // HERO PLANET — moves opposite to cursor for deep parallax
   heroPlanet.position.x = 12 - targetPosX * 0.8;
   heroPlanet.position.y = -4 + Math.sin(t * 0.25) * 0.6 + targetPosY * 0.5;
   heroPlanet.rotation.y = t * 0.035;
@@ -275,7 +298,6 @@ const clock = new THREE.Clock();
   heroRing.position.y = heroPlanet.position.y;
   heroRing.rotation.z = 0.15 + Math.sin(t * 0.3) * 0.03;
 
-  // Earth — lighter parallax
   earth.position.x = -10 + targetPosX * 0.4;
   earth.position.y = 6 - targetPosY * 0.3;
   earth.rotation.y = t * 0.07;
@@ -283,19 +305,16 @@ const clock = new THREE.Clock();
   atmo.position.y = earth.position.y;
   atmo.rotation.y = t * 0.05;
 
-  // Orbiting moons
-  heroMoons.forEach(m => {
+  for (let i = 0; i < heroMoons.length; i++) {
+    const m = heroMoons[i];
     const a = t * m.userData.speed + m.userData.offset;
     const r = m.userData.radius;
     m.position.x = heroPlanet.position.x + Math.cos(a) * r;
     m.position.z = heroPlanet.position.z + Math.sin(a) * r * 0.4;
     m.position.y = heroPlanet.position.y + Math.sin(a) * r * 0.2;
     m.rotation.y = t * 0.5;
-  });
+  }
 
-  // (Shooting stars removed)
-
-  // Other planets — each with different parallax depth
   moon.rotation.y = t * 0.05;
   moon.position.y = -3 + Math.sin(t * 0.4) * 0.8 + targetPosY * 0.2;
   moon.position.x = -14 + targetPosX * 0.3;
@@ -312,12 +331,20 @@ const clock = new THREE.Clock();
   icePlanet.position.y = -8 + Math.sin(t * 0.35 + 2) * 0.6;
 
   bhGroup.rotation.y = t * 0.015; accDisk.rotation.z = t * 0.1; photonRing.rotation.z = t * 0.08;
-  stars.forEach((s, i) => s.scale.setScalar(0.7 + Math.sin(t * 1.5 + i * 0.7) * 0.35));
+
+  // Twinkle via opacity pulse — cheap vs per-star mesh scale
+  starMat.opacity = 0.72 + Math.sin(t * 1.4) * 0.18;
+
   renderer.render(scene, camera);
 })();
 
-addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
-addEventListener('scroll', () => document.getElementById('navbar').classList.toggle('scrolled', scrollY > 80));
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setPixelRatio(Math.min(devicePixelRatio, pixelRatioCap));
+  renderer.setSize(innerWidth, innerHeight);
+});
+addEventListener('scroll', () => document.getElementById('navbar').classList.toggle('scrolled', scrollY > 80), { passive: true });
 const obs = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible') }), { threshold: 0.12, rootMargin: '0px 0px -80px 0px' });
 document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 
@@ -433,7 +460,7 @@ if (cursorDot && cursorRing && tCtx) {
   let rx = mx, ry = my;
 
   // Neural network nodes — fixed orbit points that react to cursor
-  const nodes = Array.from({ length: 12 }, () => ({
+  const nodes = Array.from({ length: 8 }, () => ({
     x: Math.random() * innerWidth,
     y: Math.random() * innerHeight,
     baseX: 0, baseY: 0,
@@ -446,7 +473,7 @@ if (cursorDot && cursorRing && tCtx) {
 
   // Data stream — recent cursor positions
   const stream = [];
-  const maxStream = 30;
+  const maxStream = 18;
 
   function resizeTrailCanvas() {
     trailCanvas.width = innerWidth;
@@ -471,20 +498,21 @@ if (cursorDot && cursorRing && tCtx) {
   let frame = 0;
   function tickCursor() {
     requestAnimationFrame(tickCursor);
+    if (!pageVisible) return;
     frame++;
 
-    // Smooth ring follow
-    rx += (mx - rx) * 0.1;
-    ry += (my - ry) * 0.1;
+    // Smooth ring follow — a bit snappier
+    rx += (mx - rx) * 0.18;
+    ry += (my - ry) * 0.18;
     cursorDot.style.transform = `translate(${mx - 3}px, ${my - 3}px)`;
     cursorRing.style.transform = `translate(${rx - 20}px, ${ry - 20}px)`;
 
-    // Record data stream (every 2 frames)
-    if (frame % 2 === 0) {
-      stream.push({ x: mx, y: my, age: 0 });
-      if (stream.length > maxStream) stream.shift();
-    }
-    stream.forEach(p => p.age++);
+    // Heavy trail work every other frame to free the main thread
+    if (frame % 2 !== 0) return;
+
+    stream.push({ x: mx, y: my, age: 0 });
+    if (stream.length > maxStream) stream.shift();
+    for (let i = 0; i < stream.length; i++) stream[i].age++;
 
     tCtx.clearRect(0, 0, trailCanvas.width, trailCanvas.height);
 

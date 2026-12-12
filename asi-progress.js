@@ -3,12 +3,16 @@ import * as THREE from 'three'
 
 const scene = new THREE.Scene()
 const camera = new THREE.PerspectiveCamera(75, innerWidth / innerHeight, 0.1, 1000)
+const isEdge = /\bEdg\//.test(navigator.userAgent)
+const preferLiteGpu = isEdge || matchMedia('(max-width: 900px)').matches
 const renderer = new THREE.WebGLRenderer({
   canvas: document.querySelector('#bg'),
-  antialias: true,
+  antialias: !preferLiteGpu,
   alpha: true,
+  powerPreference: 'high-performance',
 })
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2))
+const pixelRatioCap = preferLiteGpu ? 1.25 : 1.5
+renderer.setPixelRatio(Math.min(devicePixelRatio, pixelRatioCap))
 renderer.setSize(innerWidth, innerHeight)
 renderer.toneMapping = THREE.ACESFilmicToneMapping
 renderer.toneMappingExposure = 1.45
@@ -206,16 +210,25 @@ photonRing.rotation.x = Math.PI / 2.1
 bhGroup.add(photonRing)
 scene.add(bhGroup)
 
-const stars = []
-for (let i = 0; i < 400; i++) {
-  const s = new THREE.Mesh(
-    new THREE.SphereGeometry(0.08 + Math.random() * 0.06, 6, 6),
-    new THREE.MeshBasicMaterial({ color: 0xffffff }),
-  )
-  s.position.set(...Array(3).fill().map(() => THREE.MathUtils.randFloatSpread(200)))
-  scene.add(s)
-  stars.push(s)
+const starCount = 400
+const starPositions = new Float32Array(starCount * 3)
+for (let i = 0; i < starCount; i++) {
+  starPositions[i * 3] = THREE.MathUtils.randFloatSpread(200)
+  starPositions[i * 3 + 1] = THREE.MathUtils.randFloatSpread(200)
+  starPositions[i * 3 + 2] = THREE.MathUtils.randFloatSpread(200)
 }
+const starGeo = new THREE.BufferGeometry()
+starGeo.setAttribute('position', new THREE.BufferAttribute(starPositions, 3))
+const starMat = new THREE.PointsMaterial({
+  color: 0xffffff,
+  size: 0.35,
+  sizeAttenuation: true,
+  transparent: true,
+  opacity: 0.9,
+  depthWrite: false,
+})
+const starField = new THREE.Points(starGeo, starMat)
+scene.add(starField)
 
 // Warp / shooting-star streaks for travel feel
 const shootingStars = []
@@ -382,10 +395,10 @@ const clock = new THREE.Clock()
   camera.lookAt(lookTarget)
 
   const pAmp = parallaxScale
-  targetRotY += (mouseX * 0.3 * pAmp - targetRotY) * 0.04
-  targetRotX += (-mouseY * 0.15 * pAmp - targetRotX) * 0.04
-  targetPosX += (mouseX * 3 * pAmp - targetPosX) * 0.03
-  targetPosY += (-mouseY * 2 * pAmp - targetPosY) * 0.03
+  targetRotY += (mouseX * 0.28 * pAmp - targetRotY) * 0.1
+  targetRotX += (-mouseY * 0.14 * pAmp - targetRotX) * 0.1
+  targetPosX += (mouseX * 2.6 * pAmp - targetPosX) * 0.08
+  targetPosY += (-mouseY * 1.8 * pAmp - targetPosY) * 0.08
 
   scene.rotation.y = targetRotY
   scene.rotation.x = targetRotX
@@ -428,7 +441,7 @@ const clock = new THREE.Clock()
   bhGroup.rotation.y = t * 0.015
   accDisk.rotation.z = t * 0.1
   photonRing.rotation.z = t * 0.08
-  stars.forEach((s, i) => s.scale.setScalar(0.7 + Math.sin(t * 1.5 + i * 0.7) * 0.35))
+  starMat.opacity = 0.72 + Math.sin(t * 1.4) * 0.18
 
   // Travel streaks intensify while scrolling through years
   shootingStars.forEach((line) => {
