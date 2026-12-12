@@ -219,13 +219,26 @@ for (let i = 0; i < starCount; i++) {
 }
 const starGeo = new THREE.BufferGeometry()
 starGeo.setAttribute('position', new THREE.BufferAttribute(starPositions, 3))
+const starSprite = document.createElement('canvas')
+starSprite.width = starSprite.height = 64
+{
+  const s = starSprite.getContext('2d')
+  const g = s.createRadialGradient(32, 32, 0, 32, 32, 32)
+  g.addColorStop(0, 'rgba(255,255,255,1)')
+  g.addColorStop(0.35, 'rgba(255,255,255,.85)')
+  g.addColorStop(1, 'rgba(255,255,255,0)')
+  s.fillStyle = g
+  s.fillRect(0, 0, 64, 64)
+}
 const starMat = new THREE.PointsMaterial({
   color: 0xffffff,
-  size: 0.35,
+  map: new THREE.CanvasTexture(starSprite),
+  size: 0.55,
   sizeAttenuation: true,
   transparent: true,
-  opacity: 0.9,
+  opacity: 0.95,
   depthWrite: false,
+  blending: THREE.AdditiveBlending,
 })
 const starField = new THREE.Points(starGeo, starMat)
 scene.add(starField)
