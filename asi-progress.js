@@ -219,31 +219,36 @@ for (let i = 0; i < starCount; i++) {
 }
 const starGeo = new THREE.BufferGeometry()
 starGeo.setAttribute('position', new THREE.BufferAttribute(starPositions, 3))
-const starSprite = document.createElement('canvas')
-starSprite.width = starSprite.height = 64
-{
-  const s = starSprite.getContext('2d')
-  // Soft circle ending in black+transparent so square corners never light up
-  const g = s.createRadialGradient(32, 32, 0, 32, 32, 32)
-  g.addColorStop(0, 'rgba(255,255,255,1)')
-  g.addColorStop(0.25, 'rgba(255,255,255,0.85)')
-  g.addColorStop(0.5, 'rgba(180,200,255,0.25)')
-  g.addColorStop(1, 'rgba(0,0,0,0)')
-  s.fillStyle = g
-  s.fillRect(0, 0, 64, 64)
-}
-const starMap = new THREE.CanvasTexture(starSprite)
-starMap.needsUpdate = true
-const starMat = new THREE.PointsMaterial({
-  color: 0xffffff,
-  map: starMap,
-  size: 0.9,
-  sizeAttenuation: true,
+// Points are square by default — mask to a circle in the fragment shader
+const starMat = new THREE.ShaderMaterial({
+  uniforms: {
+    uColor: { value: new THREE.Color(0xffffff) },
+    uSize: { value: 48 },
+    uOpacity: { value: 0.9 },
+  },
+  vertexShader: /* glsl */`
+    uniform float uSize;
+    void main() {
+      vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+      gl_PointSize = uSize * (1.0 / -mvPosition.z);
+      gl_Position = projectionMatrix * mvPosition;
+    }
+  `,
+  fragmentShader: /* glsl */`
+    uniform vec3 uColor;
+    uniform float uOpacity;
+    void main() {
+      vec2 c = gl_PointCoord * 2.0 - 1.0;
+      float r = dot(c, c);
+      if (r > 1.0) discard;
+      float alpha = uOpacity * smoothstep(1.0, 0.35, r);
+      gl_FragColor = vec4(uColor, alpha);
+    }
+  `,
   transparent: true,
-  opacity: 0.95,
-  alphaTest: 0.02,
   depthWrite: false,
   blending: THREE.AdditiveBlending,
+  toneMapped: false,
 })
 const starField = new THREE.Points(starGeo, starMat)
 scene.add(starField)
@@ -459,7 +464,7 @@ const clock = new THREE.Clock()
   bhGroup.rotation.y = t * 0.015
   accDisk.rotation.z = t * 0.1
   photonRing.rotation.z = t * 0.08
-  starMat.opacity = 0.72 + Math.sin(t * 1.4) * 0.18
+  starMat.uniforms.uOpacity.value = 0.72 + Math.sin(t * 1.4) * 0.18
 
   // Travel streaks intensify while scrolling through years
   shootingStars.forEach((line) => {
