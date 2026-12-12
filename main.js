@@ -241,37 +241,27 @@ for (let i = 0; i < starCount; i++) {
 }
 const starGeo = new THREE.BufferGeometry();
 starGeo.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
-// Points are square by default — mask to a circle in the fragment shader
-const starMat = new THREE.ShaderMaterial({
-  uniforms: {
-    uColor: { value: new THREE.Color(0xffffff) },
-    uSize: { value: 48 },
-    uOpacity: { value: 0.9 },
-  },
-  vertexShader: /* glsl */`
-    uniform float uSize;
-    void main() {
-      vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
-      gl_PointSize = uSize * (1.0 / -mvPosition.z);
-      gl_Position = projectionMatrix * mvPosition;
-    }
-  `,
-  fragmentShader: /* glsl */`
-    uniform vec3 uColor;
-    uniform float uOpacity;
-    void main() {
-      vec2 c = gl_PointCoord * 2.0 - 1.0;
-      float r = dot(c, c);
-      if (r > 1.0) discard;
-      float alpha = uOpacity * smoothstep(1.0, 0.35, r);
-      gl_FragColor = vec4(uColor, alpha);
-    }
-  `,
+// Points default to squares — patch the stock shader to soft-discard corners
+const starMat = new THREE.PointsMaterial({
+  color: 0xffffff,
+  size: 1.1,
+  sizeAttenuation: true,
   transparent: true,
+  opacity: 0.95,
   depthWrite: false,
   blending: THREE.AdditiveBlending,
   toneMapped: false,
 });
+starMat.onBeforeCompile = (shader) => {
+  shader.fragmentShader = shader.fragmentShader.replace(
+    '#include <color_fragment>',
+    `#include <color_fragment>
+    vec2 cxy = gl_PointCoord * 2.0 - 1.0;
+    float cr = dot(cxy, cxy);
+    if (cr > 1.0) discard;
+    diffuseColor.a *= 1.0 - smoothstep(0.4, 1.0, cr);`
+  );
+};
 const starField = new THREE.Points(starGeo, starMat);
 scene.add(starField);
 
@@ -356,7 +346,7 @@ const clock = new THREE.Clock();
   bhGroup.rotation.y = t * 0.015; accDisk.rotation.z = t * 0.1; photonRing.rotation.z = t * 0.08;
 
   // Twinkle via opacity pulse — cheap vs per-star mesh scale
-  starMat.uniforms.uOpacity.value = 0.72 + Math.sin(t * 1.4) * 0.18;
+  starMat.opacity = 0.72 + Math.sin(t * 1.4) * 0.18;
 
   renderer.render(scene, camera);
 })();
