@@ -245,20 +245,25 @@ const starSprite = document.createElement('canvas');
 starSprite.width = starSprite.height = 64;
 {
   const s = starSprite.getContext('2d');
+  // Soft circle ending in black+transparent so square corners never light up
   const g = s.createRadialGradient(32, 32, 0, 32, 32, 32);
   g.addColorStop(0, 'rgba(255,255,255,1)');
-  g.addColorStop(0.35, 'rgba(255,255,255,.85)');
-  g.addColorStop(1, 'rgba(255,255,255,0)');
+  g.addColorStop(0.25, 'rgba(255,255,255,0.85)');
+  g.addColorStop(0.5, 'rgba(180,200,255,0.25)');
+  g.addColorStop(1, 'rgba(0,0,0,0)');
   s.fillStyle = g;
   s.fillRect(0, 0, 64, 64);
 }
+const starMap = new THREE.CanvasTexture(starSprite);
+starMap.needsUpdate = true;
 const starMat = new THREE.PointsMaterial({
   color: 0xffffff,
-  map: new THREE.CanvasTexture(starSprite),
-  size: 0.55,
+  map: starMap,
+  size: 0.9,
   sizeAttenuation: true,
   transparent: true,
   opacity: 0.95,
+  alphaTest: 0.02,
   depthWrite: false,
   blending: THREE.AdditiveBlending,
 });
